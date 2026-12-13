@@ -1,0 +1,35 @@
+{
+  "properties": {
+    "displayName": "Require CostCenter and Environment tags on Resource Groups",
+    "policyType": "Custom",
+    "mode": "All",
+    "description": "Denies Resource Group creation if CostCenter or Environment tag is missing.",
+    "parameters": {
+      "tagName": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Mandatory Tag Name",
+          "description": "Name of the tag required on all Resource Groups."
+        },
+        "defaultValue": "CostCenter"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Resources/subscriptions/resourceGroups"
+          },
+          {
+            "field": "[concat('tags[', parameters('tagName'), ']')]",
+            "exists": "false"
+          }
+        ]
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  }
+}

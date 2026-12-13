@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "budgetName": { "type": "string", "defaultValue": "finops-monthly-guardrail" },
+    "amount": { "type": "int", "defaultValue": 5000 },
+    "contactEmails": { "type": "array", "defaultValue": ["finops-alerts@example.com"] }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Consumption/budgets",
+      "apiVersion": "2023-05-01",
+      "name": "[parameters('budgetName')]",
+      "properties": {
+        "category": "Cost",
+        "amount": "[parameters('amount')]",
+        "timeGrain": "Monthly",
+        "notifications": {
+          "Actual_80_Percent": {
+            "enabled": true,
+            "operator": "GreaterThan",
+            "threshold": 80,
+            "contactEmails": "[parameters('contactEmails')]",
+            "thresholdType": "Actual"
+          },
+          "Forecasted_100_Percent": {
+            "enabled": true,
+            "operator": "GreaterThan",
+            "threshold": 100,
+            "contactEmails": "[parameters('contactEmails')]",
+            "thresholdType": "Forecasted"
+          }
+        }
+      }
+    }
+  ]
+}

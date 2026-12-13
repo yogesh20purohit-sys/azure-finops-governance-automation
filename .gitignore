@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.csv
+!sample-*.csv
+*.log
+.vscode/
+.DS_Store
+Thumbs.db
